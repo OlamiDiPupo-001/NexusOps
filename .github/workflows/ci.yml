@@ -1,0 +1,71 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pre-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install pre-commit
+      # Skip the commit-msg-only hook: there is no commit message in CI.
+      - run: pre-commit run --all-files --show-diff-on-failure
+        env:
+          SKIP: conventional-pre-commit
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install ruff mypy pytest
+      - run: ruff check .
+      - run: mypy tools
+      - run: pytest -q
+
+  powershell:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        run: |
+          Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
+          $r = Invoke-ScriptAnalyzer -Path . -Recurse -Severity Warning,Error
+          if ($r) { $r | Format-Table; exit 1 }
+
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # hashFiles() is not allowed in a job-level `if`, so the check is per step.
+      - if: ${{ hashFiles('l8-cloud/**/*.tf') != '' }}
+        uses: hashicorp/setup-terraform@v3
+      - if: ${{ hashFiles('l8-cloud/**/*.tf') != '' }}
+        run: terraform fmt -check -recursive l8-cloud
+
+  runbook-evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python tools/runbook_evidence_lint.py docs/runbooks
