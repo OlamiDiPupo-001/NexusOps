@@ -1,0 +1,9 @@
+ci_id,ci_name,ci_type,segment,ip_address,os_platform,role,service,recovery_tier,support_group,ram_gb,disk_cap_gb
+CI-001,FW01,Firewall,Edge,10.20.x.1 (all zones),pfSense CE (version at install),Firewall/NAT/VPN/DHCP relay/NTP/SNMP,SVC-NET,Tier 0,Tier2-Systems-Network,1,10
+CI-002,DC01,Server,Servers,10.20.20.10,Windows Server eval (version at install),AD DS/DNS/DHCP,SVC-IDM,Tier 0,Tier2-Systems-Network,3,40
+CI-003,GLPI01,Server,DMZ,10.20.40.10,Ubuntu Server LTS (version at install),GLPI/MariaDB/Mailpit,SVC-ITSM,Tier 1,Tier2-Systems-Network,2,20
+CI-004,ZBX01,Server,Management,10.20.10.10,Ubuntu Server LTS (version at install),Zabbix/Grafana,SVC-MON,Tier 2,Tier2-Systems-Network,2.5,25
+CI-005,WAZ01,Server,Management,10.20.10.11,Ubuntu Server LTS (version at install),Wazuh all-in-one,SVC-SEC,Tier 2,Tier2-Systems-Network,4,40
+CI-006,CL-WIN01,Endpoint,Clients,DHCP .100-.199,Windows 11 eval (version at install),Domain-joined workstation,SVC-IDM,Tier 3,Tier1-ServiceDesk,4,40
+CI-007,CL-LX01,Endpoint,Clients,DHCP .100-.199,Ubuntu (version at install),Domain-joined Linux client,SVC-IDM,Tier 3,Tier1-ServiceDesk,1.5,20
+CI-008,CLOUD01,Cloud VM,GCP VPC,10.20.60.2 / 10.30.0.10,Ubuntu LTS on GCP e2-micro,Hybrid node,SVC-NET,Tier 3,Tier3-Engineering,n/a,30
