@@ -57,7 +57,7 @@ jobs:
       - uses: actions/checkout@v4
       # hashFiles() is not allowed in a job-level `if`, so the check is per step.
       - if: ${{ hashFiles('l8-cloud/**/*.tf') != '' }}
-        uses: hashicorp/setup-terraform@v3
+        uses: hashicorp/setup-terraform@v4
       - if: ${{ hashFiles('l8-cloud/**/*.tf') != '' }}
         run: terraform fmt -check -recursive l8-cloud
 
