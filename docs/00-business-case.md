@@ -1,10 +1,6 @@
 \# Business case and success criteria: Nexus Corp
 
-
-
 \## Company profile
-
-
 
 \- About 40 staff in one small office plus about 5 remote workers.
 
@@ -16,23 +12,13 @@
 
 \- IT is a team of three tiers (Tier 1 service desk, Tier 2 systems and network, Tier 3 engineering and vendor), all played by one person.
 
-
-
 \## Problem statement
-
-
 
 Nexus Corp has grown without consistent IT operations. Users are onboarded ad hoc, access is granted per person instead of per role, failures are found by users rather than by monitoring, backups have never been restore-tested, and incidents are handled informally with no priorities or service levels.
 
-
-
 NexusOps proves a small IT team can run this environment reliably: secure remote access, role-based identity, monitored services, tested recovery, process-driven support and detectable security events, with measurable service levels.
 
-
-
 \## Objectives
-
-
 
 \- \*\*Network access:\*\* Enforce default-deny segmentation across internal VLANs and remote and site-to-site WireGuard tunnels, including a Terraform-provisioned GCP node, with verified packet and firewall logging.
 
@@ -46,11 +32,7 @@ NexusOps proves a small IT team can run this environment reliably: secure remote
 
 \- \*\*Security operations:\*\* Aggregate host and network logs into Wazuh to detect, tune and investigate MITRE ATT\&CK-mapped activity with documented triage and incident handoffs.
 
-
-
 \## Success criteria
-
-
 
 | Area | Success criterion (target) | How measured |
 
@@ -74,11 +56,6 @@ NexusOps proves a small IT team can run this environment reliably: secure remote
 
 | Schedule | Whole project, planning phases included, complete within 16 weeks | Project board |
 
-
-
 \## Scope note
 
-
-
 This is a lab. All users, incidents and attacks are synthetic or simulated, and service levels are simulated and lab-scaled.
-
