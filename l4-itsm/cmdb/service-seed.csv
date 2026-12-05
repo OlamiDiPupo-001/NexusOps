@@ -1,0 +1,7 @@
+service_id,service_name,description,depends_on,recovery_tier,owner_group
+SVC-NET,Network & Remote Access,Segmentation/firewall/VPN/time,CI-001;CI-008,Tier 0,Tier2-Systems-Network
+SVC-IDM,Identity,AD/DNS/DHCP/GPO/RBAC,CI-002;CI-001,Tier 0,Tier2-Systems-Network
+SVC-ITSM,ITSM,Ticketing/CMDB/KB,CI-003;CI-002;CI-001,Tier 1,Tier2-Systems-Network
+SVC-MON,Monitoring,Zabbix/SNMP/dashboards,CI-004;CI-001,Tier 2,Tier2-Systems-Network
+SVC-SEC,Security Monitoring,Wazuh SIEM,CI-005,Tier 2,Tier2-Systems-Network
+SVC-BKP,Backup & Recovery,Backup jobs and repository,host folder repository,Tier 1 (decision recorded),Tier2-Systems-Network
