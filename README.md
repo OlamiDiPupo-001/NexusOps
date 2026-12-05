@@ -14,20 +14,33 @@ simulated and lab-scaled.
 ## Repository structure
 
 ```text
-docs/              business case, architecture, ITIL documents, runbooks, DR, app support
-l1-network/        pfSense, VLANs, VPN
-l2-identity/       Active Directory, GPO, RBAC, Entra ID Free
-l3-endpoints/      domain-joined clients, patching, asset inventory
-l4-itsm/           GLPI configuration and CMDB seed
-l5-monitoring/     Zabbix, SNMP, Grafana, alert-to-ticket webhook
-l6-resilience/     backup jobs and restore tests
-l7-security/       Wazuh, ATT&CK simulations, detection rules
-l8-cloud/          Terraform for the GCP node
-l9-automation/     nexusops-daily orchestrator, PowerShell modules, tests
-itsm-portability/  ServiceNow drill evidence
-evidence/          sanitized screenshots and logs only
-tools/             runbook evidence lint and its tests
-reports/           generated, sanitized daily reports
+NexusOps/
+├── README.md
+├── LICENSE
+├── .gitignore  .gitattributes
+├── .pre-commit-config.yaml  .markdownlint.yaml  pyproject.toml
+├── .github/
+│   ├── workflows/ci.yml
+│   ├── dependabot.yml
+│   └── pull_request_template.md
+├── docs/
+│   ├── 00-business-case.md
+│   ├── decisions.md  challenges-and-solutions.md  pending-incidents.md  start-profiles.md
+│   ├── phase-0/         (postings index, skills matrix, gap decisions)
+│   ├── architecture/    (ip-plan, firewall-flow-matrix, both diagrams, rbac-model)
+│   ├── itil/            (priority matrix, SLAs, escalation tiers, templates)
+│   ├── runbooks/        (_TEMPLATE.md)
+│   ├── dr/              (RTO/RPO tiers, restore-test logs)
+│   └── app-support/     (service map, SQL runbook, API guide, onboarding)
+├── l1-network/   l2-identity/   l3-endpoints/
+├── l4-itsm/cmdb/        (ci-seed.csv goes here)
+├── l5-monitoring/   l6-resilience/   l7-security/
+├── l8-cloud/        (Terraform)
+├── l9-automation/   (Python orchestrator, PowerShell modules, tests)
+├── itsm-portability/servicenow/
+├── evidence/        (sanitized screenshots and logs only)
+├── tools/           (runbook_evidence_lint.py and its tests)
+└── reports/
 ```
 
 ## Quality gates
