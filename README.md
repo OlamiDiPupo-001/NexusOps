@@ -237,7 +237,7 @@ Full recovery time is measured from the injected failure to verified service, in
 
 | File | Shows | Status |
 | --- | --- | --- |
-| P06 files | OU tree, GPO settings, `gpresult`, group-nesting diagram, drill chain | Planned (Phase 6) |
+| P06 files | OU tree, GPO settings, `gpresult`, group-nesting diagram, drill chain | build in progress (Phase 6) |
 
 ### L3 to L9
 
