@@ -62,7 +62,7 @@ What this lab does **not** demonstrate:
 - A single cloud provider is used.
 - Entra ID Free lacks Conditional Access, Privileged Identity Management and automated access reviews, and keeps only short sign-in and audit log history. I document what I did instead.
 - Windows Server and client images are evaluation licenses used within their terms.
-- **ServiceNow:** the drill in Phase 17b shows that the same ITIL concepts can be rebuilt in a second platform. It is
+- **ServiceNow:** drill in Phase 17b shows that the same ITIL concepts can be rebuilt in a second platform and integrated with monitoring.
 
 ## Repository structure
 
@@ -214,23 +214,34 @@ Full recovery time is measured from the injected failure to verified service, in
 
 | File | Shows | Status |
 | --- | --- | --- |
-| [P05-01-fw01-adapters.png](evidence/l1-network/P05-01-fw01-adapters.png) | Six virtual adapters on the firewall VM | Planned |
-| [P05-02-interfaces.png](evidence/l1-network/P05-02-interfaces.png) | pfSense interfaces up with addresses | Planned |
-| [P05-03-rules-ADMIN.png](evidence/l1-network/P05-03-rules-ADMIN.png) | Admin interface rules | Planned |
-| [P05-03-rules-WAN.png](evidence/l1-network/P05-03-rules-WAN.png) | WAN rules | Planned |
-| [P05-03-rules-MGMT.png](evidence/l1-network/P05-03-rules-MGMT.png) | Management zone rules | Planned |
-| [P05-03-rules-SERVERS.png](evidence/l1-network/P05-03-rules-SERVERS.png) | Servers zone rules | Planned |
-| [P05-03-rules-CLIENTS.png](evidence/l1-network/P05-03-rules-CLIENTS.png) | Clients zone rules | Planned |
-| [P05-03-rules-DMZ.png](evidence/l1-network/P05-03-rules-DMZ.png) | DMZ rules | Planned |
-| [P05-03-rules-WireGuard.png](evidence/l1-network/P05-03-rules-WireGuard.png) | VPN rules | Planned |
-| [P05-04-test-results.png](evidence/l1-network/P05-04-test-results.png) | Allow and deny tests T1 to T7 | Planned |
-| [P05-05-firewall-log-blocks.png](evidence/l1-network/P05-05-firewall-log-blocks.png) | Default-deny blocks in the firewall log | Planned |
-| [P05-06-wg-status.png](evidence/l1-network/P05-06-wg-status.png) | VPN handshake (keys masked) | Planned |
-| [P05-07-f10-f15-tests.png](evidence/l1-network/P05-07-f10-f15-tests.png) | Allowed ports succeed, a listener on a blocked port still fails | Planned |
-| [P05-08-snmpv3-settings.png](evidence/l1-network/P05-08-snmpv3-settings.png) | SNMPv3 user and security level (passphrases masked) | Planned |
-| [P05-09-snmpwalk-and-negatives.png](evidence/l1-network/P05-09-snmpwalk-and-negatives.png) | Successful walk and three expected failures | Planned |
-| [P05-C4-snmpv3-capture.png](evidence/l1-network/P05-C4-snmpv3-capture.png) | Annotated encrypted SNMPv3 packet | Planned |
-| PEND chain, VPN drill | Five-step evidence for the blocked-port failure drill | Planned |
+| [P05-01-fw01-adapters.png](evidence/l1-network/P05-01-fw01-adapters.png) | Six virtual adapters on the firewall VM | Done |
+| [P05-02-interfaces.png](evidence/l1-network/P05-02-interfaces.png) | pfSense interfaces up with addresses | Done |
+| [P05-03-rules-ADMIN.png](evidence/l1-network/P05-03-rules-ADMIN.png) | Admin interface rules | Done |
+| [P05-03-rules-WAN.png](evidence/l1-network/P05-03-rules-WAN.png) | WAN rules | Done |
+| [P05-03-rules-MGMT.png](evidence/l1-network/P05-03-rules-MGMT.png) | Management zone rules | Done |
+| [P05-03-rules-SERVERS.png](evidence/l1-network/P05-03-rules-SERVERS.png) | Servers zone rules | Done |
+| [P05-03-rules-CLIENTS.png](evidence/l1-network/P05-03-rules-CLIENTS.png) | Clients zone rules | Done |
+| [P05-03-rules-DMZ.png](evidence/l1-network/P05-03-rules-DMZ.png) | DMZ rules | Done |
+| [P05-03-rules-WireGuard.png](evidence/l1-network/P05-03-rules-WireGuard.png) | VPN rules | Done |
+| [P05-04-test-results.png](evidence/l1-network/P05-04-test-results.png) | Allow and deny tests T1 to T7 | Done |
+| [P05-05-firewall-log-blocks.png](evidence/l1-network/P05-05-firewall-log-blocks.png) | Default-deny blocks in the firewall log | Done |
+| [P05-06-wg-status.png](evidence/l1-network/P05-06-wg-status.png) | VPN handshake (keys masked) | Done |
+| [P05-07-f10-f15-tests.png](evidence/l1-network/P05-07-f10-f15-tests.png) | Allowed ports succeed, a listener on a blocked port still fails | Done |
+| [P05-08-snmpv3-settings.png](evidence/l1-network/P05-08-snmpv3-settings.png) | SNMPv3 user and security level (passphrases masked) | Done |
+| [P05-09-snmpwalk-and-negatives.png](evidence/l1-network/P05-09-snmpwalk-and-negatives.png) | Successful walk and three expected failures | Done |
+| [P05-10-snmpv3-capture.png](evidence/l1-network/P05-10-snmpv3-capture.png) | Annotated encrypted SNMPv3 packet | Done |
+
+**Failure drill PEND-001 (injected: WAN rule F16 disabled).** Record: [docs/pending-incidents.md](docs/pending-incidents.md)
+
+### L2 Identity and directory
+
+| File | Shows | Status |
+| --- | --- | --- |
+| P06 files | OU tree, GPO settings, `gpresult`, group-nesting diagram, drill chain | Planned (Phase 6) |
+
+### L3 to L9
+
+Evidence rows for these layers are added when each phase starts, so that every listed file is real. Planned areas: endpoints and CMDB (Phase 7), ITSM and ticket corpus (Phases 8, 17), monitoring and alert-to-ticket (Phases 9, 10), backup and restore tests (Phase 11), SIEM detections (Phase 12), access reviews (Phase 13), cloud and Terraform (Phase 14), automation and application support (Phases 15, 16), ServiceNow drill (Phase 17b).
 
 ## Known limitations and future work
 
@@ -248,6 +259,6 @@ Planned future work, outside the core scope:
 
 Released under the MIT License (see [LICENSE](LICENSE)).
 
-**About me:** 👋 I'm Azeez, Network engineer with hands-on IT operations experience. Targeting systems administration, application support, NOC and SOC roles. Contact: [📎 [LinkedIn](https://www.linkedin.com/in/azeez-akinlade-b595a7218/)].
+**About me:** 👋 I'm Azeez, Network engineer with hands-on IT operations experience. Targeting systems administration, application support, NOC and SOC roles. Contact: [LinkedIn](https://www.linkedin.com/in/azeez-akinlade-b595a7218/).
 
 I treat this repository as a record of how I work: design first, break things deliberately, fix them through a process, and show the evidence.
