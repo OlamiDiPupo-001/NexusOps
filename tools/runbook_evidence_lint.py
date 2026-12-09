@@ -5,7 +5,7 @@ import re
 import sys
 from pathlib import Path
 
-REF = re.compile(r"\b(INC|PRB|CHG)-\d{3}\b")
+REF = re.compile(r"\b(INC|PRB|CHG|PEND)-\d{3}\b")
 PENDING = re.compile(r"\bPEND-\d{3}\b")
 HEADING = re.compile(r"^##\s+Evidence\b", re.MULTILINE | re.IGNORECASE)
 SKIP = {"readme.md", "_template.md"}
