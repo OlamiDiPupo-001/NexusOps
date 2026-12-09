@@ -107,7 +107,9 @@ payload (scoped PDU not readable). Sanitize before committing.
 
 ## Evidence
 
-Paths from the repo root.
+- Related record: PEND-001 (VPN failure drill). SNMPv3 setup itself had no incident; the negative tests below are the verification.
+
+> PEND records are scratch-log entries made before GLPI existed. They become INC records in Phase 8.
 
 | What | File |
 |---|---|
