@@ -7,7 +7,7 @@ A virtualized mini-enterprise that I build, deliberately break, fix and document
 
 > **Status (last updated 2026-12-09):** build in progress. Phase 6 is in progress. Every value marked **TBD** has not been measured yet.
 
-## 1. Problem statement and objectives
+## Problem statement and objectives
 
 **Scenario.** Nexus Corp is a fictional company of about 40 staff in one small office plus about 5 remote workers. Its one business-critical application is an IT ticketing and asset system (GLPI). IT is three tiers (service desk, systems and network, engineering and vendor), all played by me.
 
