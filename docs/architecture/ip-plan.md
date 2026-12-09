@@ -1,7 +1,5 @@
 # IP Plan
 
-Status: adopted in Phase 2 (2026-12-04). Segment overlap check run with Python `ipaddress` (including 192.168.56.0/24): no overlaps.
-
 ## Table 1: Segments
 
 | Segment | VLAN ID (label) | Subnet | Gateway (FW01) | Addressing | VirtualBox internal network name |
@@ -33,16 +31,18 @@ Until Phase 6, point the DNS of the three Linux servers at FW01 (.1), then switc
 
 ## Table 3: FW01 adapter map
 
-| VirtualBox adapter | Attachment | Network name | pfSense interface | IP address |
-|---|---|---|---|---|
-| 1 | NAT | n/a | WAN | DHCP from VirtualBox |
-| 2 | Internal Network | nx-mgmt | LAN (Management) | 10.20.10.1/24 |
-| 3 | Internal Network | nx-servers | OPT1 (Servers) | 10.20.20.1/24 |
-| 4 | Internal Network | nx-clients | OPT2 (Clients) | 10.20.30.1/24 |
-| 5 | Internal Network | nx-dmz | OPT3 (DMZ) | 10.20.40.1/24 |
-| 6 (fallback only) | Host-only | 192.168.56.0/24 | OPT4 (Admin exception) | 192.168.56.2/24 |
+| VBox adapter | Attachment | Network name | pfSense NIC | pfSense name | pfSense label | IP |
+|---|---|---|---|---|---|---|
+| 1 | NAT | n/a | em0 | WAN | WAN | DHCP (about 10.0.2.15) |
+| 2 | Host-only | 192.168.56.0/24 | em1 | LAN | ADMIN (break-glass exception) | 192.168.56.2/24 |
+| 3 | Internal | nx-mgmt | em2 | OPT1 | MGMT | 10.20.10.1/24 |
+| 4 | Internal | nx-servers | em3 | OPT2 | SERVERS | 10.20.20.1/24 |
+| 5 | Internal (CLI) | nx-clients | em4 | OPT3 | CLIENTS | 10.20.30.1/24 |
+| 6 | Internal (CLI) | nx-dmz | em5 | OPT4 | DMZ | 10.20.40.1/24 |
 
-Adapter 6 is created only if the WireGuard admin path fails (ADR-005). Every other VM gets one adapter on its zone's internal network. Never give a lab VM a second NAT adapter, because it would bypass the firewall.
+Every other VM gets one adapter on its zone's internal network. Never give a lab VM a second NAT adapter, because it would bypass the firewall.
+
+---
 
 ## Home LAN overlap check (manual: run `ipconfig` on the host, every adapter)
 

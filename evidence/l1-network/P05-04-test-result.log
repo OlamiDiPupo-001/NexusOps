@@ -1,0 +1,51 @@
+Mon Dec  7 20:54:30 UTC 2026
+PING 10.20.30.1 (10.20.30.1) 56(84) bytes of data.
+64 bytes from 10.20.30.1: icmp_seq=1 ttl=64 time=0.421 ms
+64 bytes from 10.20.30.1: icmp_seq=2 ttl=64 time=0.371 ms
+
+--- 10.20.30.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1115ms
+rtt min/avg/max/mdev = 0.371/0.396/0.421/0.025 ms
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> @10.20.30.1 ubuntu.com
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 36680
+;; flags: qr rd ra; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1432
+;; QUESTION SECTION:
+;ubuntu.com.			IN	A
+
+;; ANSWER SECTION:
+ubuntu.com.		60	IN	A	185.125.190.29
+ubuntu.com.		60	IN	A	185.125.190.21
+ubuntu.com.		60	IN	A	185.125.190.20
+
+;; Query time: 316 msec
+;; SERVER: 10.20.30.1#53(10.20.30.1) (UDP)
+;; WHEN: Mon Dec 07 20:54:33 UTC 2026
+;; MSG SIZE  rcvd: 87
+
+HTTP/2 200
+       Server: 10.20.30.1 (10.20.30.1)
+Poll interval: 2min 8s (min: 32s; max 34min 8s)
+         Leap: normal
+      Version: 4
+      Stratum: 3
+    Reference: 5BD4F214
+    Precision: 1us (-22)
+Root distance: 158.087ms (max: 5s)
+       Offset: -28.763ms
+        Delay: 519us
+       Jitter: 10.871ms
+ Packet count: 2
+    Frequency: +308.069ppm
+PING 192.168.56.1 (192.168.56.1) 56(84) bytes of data.
+
+--- 192.168.56.1 ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1073ms
+
+exit=28
+exit=28
